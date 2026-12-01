@@ -143,8 +143,8 @@
     <p class="sub" id="subtitulo">Descarga la última versión</p>
   </header>
 
-  <main class="cards">
-
+  <main class="cards">
+
 
     <section class="card">
       <div class="card-cab">
@@ -266,7 +266,7 @@
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
     <span><b>Uso interno de Gedetca.</b> Ambas versiones se conectan a la base de datos de planta
     en la red local. La versión de escritorio y la de Android comparten los mismos datos en
-    tiempo real. <b>Las descargas requieren contraseña:</b> solicítala a Gedetca.</span>
+    tiempo real. <b>Algunas descargas requieren contraseña:</b> solicítala a Gedetca.</span>
   </p>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitulo">
@@ -292,7 +292,7 @@ fetch('https://api.github.com/repos/kalimusic0/gedetca-descargas/releases/latest
     // La fecha de cada archivo es la de su ultima subida (la release se publico antes y se reemplazan los archivos)
     const fechaDe = a => new Date(a.updated_at || rel.published_at).toLocaleDateString('es-EC');
     for (const a of rel.assets) {
-      const fecha = fechaDe(a);
+      const fecha = fechaDe(a);
       if (a.name === 'GedetcaLabels_Setup.exe') {
         document.getElementById('btnLabels').href = a.browser_download_url;
         document.getElementById('metaLabels').textContent = `${a.name} · ${fmt(a.size)} · ${fecha}`;
@@ -318,7 +318,6 @@ fetch('https://api.github.com/repos/kalimusic0/gedetca-descargas/releases/latest
         document.getElementById('metaApkNeptune').textContent = `${a.name} · ${fmt(a.size)} · ${fecha}`;
       }
     }
-    }
     if (rel.tag_name) {
       document.getElementById('subtitulo').textContent = 'Última versión: ' + rel.tag_name;
     }
@@ -329,9 +328,7 @@ fetch('https://api.github.com/repos/kalimusic0/gedetca-descargas/releases/latest
 <script>
 // Contraseña para descargar. Solo se guarda el hash (PBKDF2-SHA256), no la clave.
 (function () {
-  var GATE = {
-    btnLabels: { nombre: 'el instalador de Gedetca Labels',
-      salt: '2f5cedc621c47338a8a304d3934a1a8c', hash: '4482e3fc60963896b7c56162d71bed39559f0c4ebc833dec9e51defb9867eb7d' },
+  var GATE = {
     btnApk: { nombre: 'el APK de Android',
       salt: '4410a54263c0bc8c8351e93565a628ec', hash: 'a79d8eddc5dafdea33741ca09f65f5f55ed16f4e41588e1feeb89072331f40fa' },
     btnServidorWeb: { nombre: 'el instalador del servidor web',
