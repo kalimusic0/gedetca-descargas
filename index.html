@@ -260,6 +260,25 @@
       </a>
       <div class="meta" id="metaServidorWeb">instalador .exe</div>
     </section>
+    <section class="card">
+      <div class="card-cab">
+        <span class="ico-caja"><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6zM13 3.5V8h4.5zM8.5 12v1.6h7V12zm0 3.4V17h7v-1.6z"/></svg></span>
+        <h2>PDF Tools Pro</h2>
+      </div>
+      <p class="plat">Windows 10 / 11 · instalador · herramientas y editor de PDF</p>
+      <ul class="pasos">
+        <li>Descarga y ejecuta el instalador. No pide permisos de administrador.</li>
+        <li>Si Windows muestra "SmartScreen", toca <b>Más información → Ejecutar de todas formas</b>.</li>
+        <li><b>Editar PDF:</b> corrige texto, firma, resalta y borra; lee documentos escaneados.</li>
+        <li>Además comprime, une, separa, convierte a imagen o Word y traduce.</li>
+      </ul>
+      <a class="btn" id="btnPdfTools"
+         href="https://github.com/kalimusic0/gedetca-descargas/releases/latest/download/PDFTools_Setup.exe">
+        <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
+        Descargar para Windows
+      </a>
+      <div class="meta" id="metaPdfTools">instalador .exe</div>
+    </section>
   </main>
 
   <p class="nota">
@@ -293,6 +312,10 @@ fetch('https://api.github.com/repos/kalimusic0/gedetca-descargas/releases/latest
     const fechaDe = a => new Date(a.updated_at || rel.published_at).toLocaleDateString('es-EC');
     for (const a of rel.assets) {
       const fecha = fechaDe(a);
+      if (a.name === 'PDFTools_Setup.exe') {
+        document.getElementById('btnPdfTools').href = a.browser_download_url;
+        document.getElementById('metaPdfTools').textContent = `${a.name} · ${fmt(a.size)} · ${fecha}`;
+      }
       if (a.name === 'GedetcaLabels_Setup.exe') {
         document.getElementById('btnLabels').href = a.browser_download_url;
         document.getElementById('metaLabels').textContent = `${a.name} · ${fmt(a.size)} · ${fecha}`;
